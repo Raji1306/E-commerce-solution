@@ -1,0 +1,10 @@
+data/
+local/
+*.sqlite
+*.csv
+*.pbix
+.pbi/
+analysis/day4/
+sql/results/
+__pycache__/
+.venv/
