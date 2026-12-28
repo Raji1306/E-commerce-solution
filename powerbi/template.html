@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Sales & profit | 2018</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;background:#eef2f6;color:#163249;font:14px Arial;padding:24px}header,nav,section,main{display:flex;align-items:center;gap:12px;margin-bottom:15px}h1{margin:3px 0;font-size:28px}header{justify-content:space-between}small,label{color:#52677b;font-weight:bold}select,button,article,aside{background:white;border:1px solid #dde6ee;border-radius:10px;padding:14px}button{background:#15374f;color:white;cursor:pointer}label,aside{flex:1}select{display:block;margin-top:5px;width:100%;color:inherit;padding:10px}strong{display:block;font-size:25px;margin-top:7px}main{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}h2{font-size:16px;margin:0 0 15px}.row{display:grid;grid-template-columns:38% 1fr 22%;align-items:center;font-size:12px;min-height:20px}.row b{text-align:right}i{background:#177e78;height:9px;border-radius:2px}.neg{color:#bb4838}footer{line-height:1.6;color:#52677b} @media(max-width:950px){main{grid-template-columns:1fr}nav,section{display:grid;grid-template-columns:1fr 1fr}body{padding:12px}}
+article{height:290px;overflow:auto}h2{position:sticky;top:-14px;padding:12px 0;background:white;margin:-8px 0 9px}aside{border-top:3px solid #335993}aside:nth-child(2),aside:nth-child(3){border-color:#177e78}#scope{margin:0 0 12px;color:#475c70}button{font-weight:bold}select:focus,button:focus{outline:3px solid #08979a} @media(max-width:550px){strong{font-size:20px}aside,label{min-width:0}.row{font-size:11px}}
+body{background:#10182f;color:#fff}header,section{display:none}label,footer,small,#scope{color:#b6c4de}article{color:#10182f}summary{cursor:pointer;margin:18px 0;color:#54e7bd}svg{width:100%;height:auto;min-width:930px}#board{overflow:auto}nav:after{content:""}button{background:#54e7bd;color:#10182f}</style>
+<header><div><small>ONLINE RETAIL &nbsp; / &nbsp; 2018</small><h1>Sales & profitability</h1></div><button onclick="filters.forEach(f=>f.selectedIndex=0);draw()">Reset filters</button></header>
+<button style="float:right;margin:16px 0 0 12px" onclick="filters.forEach(f=>f.selectedIndex=0);draw()">Reset filters</button><nav></nav><div id="scope" aria-live="polite"></div><section></section><div id="board"></div><details><summary>Explore all states and product groups</summary><main></main></details><footer>Amounts are in source units. Bars show magnitude within each panel. Red indicates losses.<br>Payment and category filters select individual lines. Average order value divides selected sales by distinct matching orders.</footer>
+<script>
+const data=[],keys=['Month','state','category','payment_mode'],labels=['Month','State','Category','Payment method'],unique=(a,k)=>[...new Set(a.map(r=>r[k]))].sort(),fmt=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
+document.querySelector('nav').innerHTML=keys.map((k,i)=>'<label>'+labels[i]+'<select onchange="draw()"><option value="">All</option>'+unique(data,k).map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')
+const filters=[...document.querySelectorAll('select')]
+function board(rows){
+const ink='#10182f',card='#1c2946',white='#f4f6ff',soft='#b6c4de',mint='#54e7bd',pink='#ff897f',lilac='#b1a3ff'
+let z='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" font-family="DejaVu Sans,Arial,sans-serif">'
+function box(x,y,w,h,c=card,r=16){z+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+function t(x,y,s,size=16,c=white,b=0,a='start'){z+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+(b?700:400)+'" text-anchor="'+a+'">'+s+'</text>'}
+box(0,0,1440,880,ink,0)
+;[16,28,40].forEach((v,i)=>box(30+i*13,68-v,9,v,mint,3))
+t(85,63,'Sales &amp; profitability',34,white,1)
+t(1410,58,'E-COMMERCE     /     2018 SAMPLE',17,mint,1,'end')
+if(!rows.length){t(30,160,'No matching orders. Reset filters to start again.',25);return z+'</svg>'}
+const sum=(r,k)=>r.reduce((u,v)=>u+v[k],0),sales=sum(rows,'amount'),profit=sum(rows,'profit'),orders=unique(rows,'order_id').length
+let vals=[fmt(sales),fmt(profit),fmt(profit/sales*100,2)+'%',fmt(orders),fmt(sales/orders,2),fmt(sum(rows,'quantity'))]
+;['Sales','Profit','Margin','Orders','Avg order value','Units'].forEach((s,i)=>{let x=30+i*232;box(x,98,220,104,i===2?mint:card);t(x+18,131,s,17,i===2?ink:soft);t(x+18,177,vals[i],30,i===2?ink:white,1)})
+function groups(key,k){return unique(rows,key).map(name=>{let part=rows.filter(r=>r[key]===name);return [name,k==='%'?100*sum(part,'profit')/sum(part,'amount'):sum(part,k)]})}
+for(let i=0;i<2;i++){
+ let x=30+i*696;box(x,220,684,284);t(x+22,258,i?'Monthly profit':'Monthly sales',21,white,1)
+ let a=groups('Month',i?'profit':'amount'),max=Math.max(1,...a.map(r=>Math.abs(r[1]))),step=640/a.length,base=i?390:454
+ box(x+22,base,640,1,'#51607b',0)
+ a.forEach(([name,v],j)=>{let mid=x+22+(j+.5)*step,h=v/max*(i?78:140),c=v<0?pink:i?mint:lilac,w=Math.min(34,step*.66)
+ box(mid-w/2,base-Math.max(h,0),w,Math.abs(h),c,4)
+ t(mid,base-h+(h<0?16:-9),fmt(v),12,c,1,'middle');t(mid,484,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+name.slice(-2)-1],14,soft,0,'middle')})
+}
+;[['Category sales','category','amount'],['Payment margin','payment_mode','%'],['Lowest product profits','sub_category','profit']].forEach(([title,key,k],i)=>{
+let x=30+i*464;box(x,522,452,290);t(x+21,562,title,21,white,1)
+let a=groups(key,k).sort((a,b)=>(i===2?1:-1)*(a[1]-b[1])).slice(0,5),max=Math.max(...a.map(r=>Math.abs(r[1])),1)
+a.forEach(([s,v],j)=>{let y=604+j*(i?44:73),c=v<0?pink:i?mint:lilac;t(x+22,y,s,16);t(x+430,y,fmt(v,i===1?2:0)+(i===1?'%':''),17,c,1,'end');box(x+22,y+9,408,6,'#334160',3);box(x+22,y+9,408*Math.abs(v)/max,6,c,3)})
+})
+t(31,852,'SQL    /    PYTHON',15,soft,1);t(1410,852,'Source units   •   Red bars show losses',15,soft,0,'end')
+return z+'</svg>'
+}
+
+function draw(){
+let rows=data.filter(r=>filters.every((f,i)=>!f.value||f.value===r[keys[i]]))
+let sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),s=sum(rows,'amount'),p=sum(rows,'profit'),n=unique(rows,'order_id').length
+document.querySelector('#board').innerHTML=board(rows)
+document.querySelector('#scope').textContent=(filters.map(f=>f.value).filter(Boolean).join('  /  ')||'All transactions')+'   •   '+rows.length.toLocaleString('en-US')+' sales lines'
+document.querySelector('section').innerHTML=['Sales','Profit','Margin','Orders','Avg order value','Units'].map((t,i)=>'<aside><small>'+t+'</small><strong>'+(n?[fmt(s),fmt(p),fmt(100*p/s,2)+'%',n,fmt(s/n,2),fmt(sum(rows,'quantity'))][i]:'—')+'</strong></aside>').join('')
+document.querySelector('main').innerHTML=n?[['Monthly sales','Month','amount'],['Monthly profit','Month','profit'],['Sales by category','category','amount'],['Sales by state · scroll for more','state','amount'],['Margin by payment','payment_mode','%'],['Profit by subcategory · scroll for more','sub_category','profit']].map(([title,k,v])=>{
+let a=unique(rows,k).map(x=>{let part=rows.filter(r=>r[k]===x);return [x,v==='%'?100*sum(part,'profit')/sum(part,'amount'):sum(part,v)]})
+if(k!='Month')a.sort((a,b)=>b[1]-a[1])
+let max=Math.max(1,...a.map(r=>Math.abs(r[1])))
+return '<article><h2>'+title+'</h2>'+a.map(([x,y])=>'<div class=row><span>'+x+'</span><i style="width:'+100*Math.abs(y)/max+'%;background:'+(y<0?'#bb4838':v==='amount'?'#335993':'#177e78')+'"></i><b class="'+(y<0?'neg':'')+'">'+(v==='%'?fmt(y,2)+'%':fmt(y))+'</b></div>').join('')+'</article>'}).join(''):'No matching transactions. Try resetting the filters.'
+}draw()
+</script>

@@ -1,0 +1,11 @@
+Sales = SUM(Details[amount])
+
+Profit = SUM(Details[profit])
+
+Margin = DIVIDE([Profit], [Sales])
+
+Orders count = DISTINCTCOUNT(Details[order_id])
+
+Avg order value = DIVIDE([Sales], [Orders count])
+
+Units = SUM(Details[quantity])

@@ -1,0 +1,154 @@
+{
+  "name": "Sales",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Orders",
+        "columns": [
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string"
+          },
+          {
+            "name": "order_date",
+            "sourceColumn": "order_date",
+            "dataType": "dateTime"
+          },
+          {
+            "name": "state",
+            "sourceColumn": "state",
+            "dataType": "string"
+          },
+          {
+            "name": "city",
+            "sourceColumn": "city",
+            "dataType": "string"
+          },
+          {
+            "name": "Month",
+            "sourceColumn": "Month",
+            "dataType": "string"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = #table({\"order_id\", \"order_date\", \"state\", \"city\", \"Month\"}, {",
+                "  }),",
+                "  Typed = Table.TransformColumnTypes(Source, {{\"order_id\", type text}, {\"order_date\", type date}, {\"state\", type text}, {\"city\", type text}, {\"Month\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Details",
+        "columns": [
+          {
+            "name": "order_id",
+            "sourceColumn": "order_id",
+            "dataType": "string"
+          },
+          {
+            "name": "amount",
+            "sourceColumn": "amount",
+            "dataType": "int64"
+          },
+          {
+            "name": "profit",
+            "sourceColumn": "profit",
+            "dataType": "int64"
+          },
+          {
+            "name": "quantity",
+            "sourceColumn": "quantity",
+            "dataType": "int64"
+          },
+          {
+            "name": "category",
+            "sourceColumn": "category",
+            "dataType": "string"
+          },
+          {
+            "name": "sub_category",
+            "sourceColumn": "sub_category",
+            "dataType": "string"
+          },
+          {
+            "name": "payment_mode",
+            "sourceColumn": "payment_mode",
+            "dataType": "string"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Details",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = #table({\"order_id\", \"amount\", \"profit\", \"quantity\", \"category\", \"sub_category\", \"payment_mode\"}, {",
+                "  }),",
+                "  Typed = Table.TransformColumnTypes(Source, {{\"order_id\", type text}, {\"amount\", Int64.Type}, {\"profit\", Int64.Type}, {\"quantity\", Int64.Type}, {\"category\", type text}, {\"sub_category\", type text}, {\"payment_mode\", type text}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales",
+            "expression": "SUM(Details[amount])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Profit",
+            "expression": "SUM(Details[profit])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Profit], [Sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Orders count",
+            "expression": "DISTINCTCOUNT(Details[order_id])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg order value",
+            "expression": "DIVIDE([Sales], [Orders count])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Units",
+            "expression": "SUM(Details[quantity])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "OrdersToDetails",
+        "fromTable": "Details",
+        "fromColumn": "order_id",
+        "toTable": "Orders",
+        "toColumn": "order_id",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}
