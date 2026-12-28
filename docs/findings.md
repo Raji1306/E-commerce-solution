@@ -1,5 +1,5 @@
-# Sales and profitability | Executive summary
-2018 sample • 500 orders • 1,500 lines • currency unspecified
+# E-commerce Profitability & Business Insights
+Historical e-commerce data • Developed in December 2026 • 500 orders • 1,500 lines • currency unspecified
 
 Sales of 437,771 generated 36,963 in reported profit, an 8.44% margin. Start with a review of ten orders. Their losses total 8,643, roughly one-third of the losses from all unprofitable orders. There is no evidence that the full amount could be recovered.
 

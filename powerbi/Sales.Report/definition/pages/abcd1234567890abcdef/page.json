@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "abcd1234567890abcdef",
-  "displayName": "Sales and profitability 2018",
+  "displayName": "E-commerce Profitability & Business Insights",
   "displayOption": "FitToPage",
   "width": 1440,
   "height": 970,

@@ -1,4 +1,8 @@
-# E-commerce sales and profit analysis
+# E-commerce Profitability & Business Insights
+
+**Analytics case study · Developed in December 2026**
+
+This project uses historical e-commerce data from January to December 2018 to identify which orders deserve a closer look.
 
 **How did a store earn an 8.44% margin while one in three orders lost money?**
 
@@ -6,11 +10,11 @@ I used SQLite and Python to group 1,500 sales lines into 500 orders. Of those or
 
 ![Sales dashboard showing monthly sales and profit, payment margins and product performance](assets/dashboard.png)
 
-[Watch the 25-second walkthrough](assets/LinkedIn_Remix.mp4) · [Explore the SQL](sql/analysis.sql) · [Read the findings](docs/findings.md)
+[Watch the 30-second walkthrough](assets/LinkedIn_Remix.mp4) · [Explore the SQL](sql/analysis.sql) · [Read the findings](docs/findings.md)
 
 ## What stood out
 
-| 2018 measure | Result |
+| Measure | Result |
 |---|---:|
 | Sales | 437,771 |
 | Reported profit | 36,963 |

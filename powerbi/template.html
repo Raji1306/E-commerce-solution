@@ -1,9 +1,9 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Sales & profit | 2018</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>E-commerce Profitability &amp; Business Insights</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1480px;background:#eef2f6;color:#163249;font:14px Arial;padding:24px}header,nav,section,main{display:flex;align-items:center;gap:12px;margin-bottom:15px}h1{margin:3px 0;font-size:28px}header{justify-content:space-between}small,label{color:#52677b;font-weight:bold}select,button,article,aside{background:white;border:1px solid #dde6ee;border-radius:10px;padding:14px}button{background:#15374f;color:white;cursor:pointer}label,aside{flex:1}select{display:block;margin-top:5px;width:100%;color:inherit;padding:10px}strong{display:block;font-size:25px;margin-top:7px}main{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}h2{font-size:16px;margin:0 0 15px}.row{display:grid;grid-template-columns:38% 1fr 22%;align-items:center;font-size:12px;min-height:20px}.row b{text-align:right}i{background:#177e78;height:9px;border-radius:2px}.neg{color:#bb4838}footer{line-height:1.6;color:#52677b} @media(max-width:950px){main{grid-template-columns:1fr}nav,section{display:grid;grid-template-columns:1fr 1fr}body{padding:12px}}
 article{height:290px;overflow:auto}h2{position:sticky;top:-14px;padding:12px 0;background:white;margin:-8px 0 9px}aside{border-top:3px solid #335993}aside:nth-child(2),aside:nth-child(3){border-color:#177e78}#scope{margin:0 0 12px;color:#475c70}button{font-weight:bold}select:focus,button:focus{outline:3px solid #08979a} @media(max-width:550px){strong{font-size:20px}aside,label{min-width:0}.row{font-size:11px}}
 body{background:#10182f;color:#fff}header,section{display:none}label,footer,small,#scope{color:#b6c4de}article{color:#10182f}summary{cursor:pointer;margin:18px 0;color:#54e7bd}svg{width:100%;height:auto;min-width:930px}#board{overflow:auto}nav:after{content:""}button{background:#54e7bd;color:#10182f}</style>
-<header><div><small>ONLINE RETAIL &nbsp; / &nbsp; 2018</small><h1>Sales & profitability</h1></div><button onclick="filters.forEach(f=>f.selectedIndex=0);draw()">Reset filters</button></header>
+<header><div><small>DEVELOPED DEC 2026</small><h1>E-commerce Profitability &amp; Business Insights</h1></div><button onclick="filters.forEach(f=>f.selectedIndex=0);draw()">Reset filters</button></header>
 <button style="float:right;margin:16px 0 0 12px" onclick="filters.forEach(f=>f.selectedIndex=0);draw()">Reset filters</button><nav></nav><div id="scope" aria-live="polite"></div><section></section><div id="board"></div><details><summary>Explore all states and product groups</summary><main></main></details><footer>Amounts are in source units. Bars show magnitude within each panel. Red indicates losses.<br>Payment and category filters select individual lines. Average order value divides selected sales by distinct matching orders.</footer>
 <script>
 const data=[],keys=['Month','state','category','payment_mode'],labels=['Month','State','Category','Payment method'],unique=(a,k)=>[...new Set(a.map(r=>r[k]))].sort(),fmt=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
@@ -16,8 +16,8 @@ function box(x,y,w,h,c=card,r=16){z+='<rect x="'+x+'" y="'+y+'" width="'+w+'" he
 function t(x,y,s,size=16,c=white,b=0,a='start'){z+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+(b?700:400)+'" text-anchor="'+a+'">'+s+'</text>'}
 box(0,0,1440,880,ink,0)
 ;[16,28,40].forEach((v,i)=>box(30+i*13,68-v,9,v,mint,3))
-t(85,63,'Sales &amp; profitability',34,white,1)
-t(1410,58,'E-COMMERCE     /     2018 SAMPLE',17,mint,1,'end')
+t(85,63,'E-commerce Profitability &amp; Business Insights',34,white,1)
+t(1410,58,'CASE STUDY   /   DEVELOPED DEC 2026',17,mint,1,'end')
 if(!rows.length){t(30,160,'No matching orders. Reset filters to start again.',25);return z+'</svg>'}
 const sum=(r,k)=>r.reduce((u,v)=>u+v[k],0),sales=sum(rows,'amount'),profit=sum(rows,'profit'),orders=unique(rows,'order_id').length
 let vals=[fmt(sales),fmt(profit),fmt(profit/sales*100,2)+'%',fmt(orders),fmt(sales/orders,2),fmt(sum(rows,'quantity'))]
